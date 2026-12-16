@@ -27,7 +27,7 @@ h1{font-size:clamp(54px,11.1vw,156px);line-height:.86;letter-spacing:-.045em;whi
 .facts div{display:grid;grid-template-columns:8.6ch 1fr;gap:14px;align-items:baseline;border-top:1px solid #000;padding:9px 0}.facts dt{font-family:var(--s);font-weight:600;font-size:27px;line-height:1.1;white-space:nowrap}.facts dd{font-size:16px;line-height:1.4}
 @media(max-width:820px){.intro{grid-template-columns:1fr}h1{font-size:19.5vw;white-space:normal}#cv{height:150px}}
 </style>
-<nav class="nav" aria-label="Sections"><div><a href="#experience">Experience</a><a href="#macro">One click</a><a href="#presentation">Presentation</a><a href="#live">Live project</a><a href="#education">Education</a><a href="#github">GitHub</a><a href="#contact">Contact</a></div></nav>
+<nav class="nav" aria-label="Sections"><div><a href="#experience">Experience</a><a href="#macro">One click</a><a href="#presentation">Presentation</a><a href="#live">Live project</a><a href="#education">Education</a><a href="#github">GitHub</a><a href="#outside">After hours</a><a href="#contact">Contact</a></div></nav>
 <header class="hero"><div class="in">
 <h1>Chinmay Parmar</h1>
 <canvas id="cv" role="img" aria-label="Tangled lines on the left that run straight on the right"></canvas>
@@ -129,7 +129,6 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 
 <style>
 .gh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:44px 0 30px}.gh a{border:1.5px solid #000;text-decoration:none;display:flex;flex-direction:column;transition:background .25s,color .25s}.gh svg{display:block;width:100%;border-bottom:1.5px solid;stroke:currentColor;fill:currentColor}.gh div{padding:20px 20px 22px}.gh b{display:block;font-family:var(--s);font-weight:600;font-size:29px;line-height:1.08;letter-spacing:-.02em;margin-bottom:8px}.gh a:hover{background:#000;color:#fff}
-.oth{margin-top:34px;max-width:66ch}
 @media(max-width:820px){.gh{grid-template-columns:1fr}}
 </style>
 <section class="band" id="github"><div class="in"><h2>More on my GitHub</h2>
@@ -139,8 +138,18 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 <a href="https://chinmayyhere-debug.github.io/line-loss-study/balance-the-line/"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M30 108h240" fill="none" stroke-width="3"/><g fill="none" stroke-width="2"><circle cx="50" cy="124" r="9"/><circle cx="116" cy="124" r="9"/><circle cx="184" cy="124" r="9"/><circle cx="250" cy="124" r="9"/></g><rect x="42" y="70" width="34" height="36"/><rect x="102" y="34" width="34" height="72"/><rect x="162" y="58" width="34" height="48"/><rect x="222" y="82" width="34" height="24"/></svg><div><b>Balance the line</b>A short game. A sandwich shop is falling behind, and you move the work around until it keeps up.</div></a>
 </div>
 <a class="btn" href="https://github.com/chinmayyhere-debug">Open my GitHub</a>
-<p class="oth">Outside work I also like building things with my hands. I've been working on a clip on camera for glasses and a camera that can tell when someone falls, and I made a piano you play with hand gestures.</p>
 </div></section>
+
+<style>
+.ow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}.ow article{border-top:4px solid #000;padding-top:20px}.ow .pic{height:120px;display:flex;align-items:center;font-family:var(--s);font-weight:600;font-size:clamp(44px,5vw,66px);letter-spacing:-.03em;line-height:1}.ow svg{height:104px;width:auto;max-width:100%;display:block}.ow h3{font-size:20px;font-weight:600;margin:14px 0 6px}
+@media(max-width:820px){.ow{grid-template-columns:1fr}.ow .pic{height:100px}}
+</style>
+<section class="band f" id="outside"><div class="in"><h2>After hours</h2>
+<div class="ow">
+<article><div class="pic" lang="fr" aria-hidden="true">Bonjour!</div><h3>I'm learning French</h3><p>I take classes and practise after work. I'm putting real work into it.</p></article>
+<article><div class="pic" aria-hidden="true"><svg viewBox="0 0 200 104"><g stroke="#000" stroke-width="2"><path d="M22 26L100 14M22 26L100 52M22 26L100 90M22 78L100 14M22 78L100 52M22 78L100 90M100 14L178 52M100 52L178 52M100 90L178 52"/></g><g stroke="#000" stroke-width="3" fill="#efefef"><circle cx="22" cy="26" r="11"/><circle cx="22" cy="78" r="11"/><circle cx="100" cy="14" r="11"/><circle cx="100" cy="90" r="11"/></g><circle cx="100" cy="52" r="12"/><circle cx="178" cy="52" r="14"/></svg></div><h3>I'm passionate about AI</h3><p>I studied it at Loyalist College and kept going on my own, with certifications from Oracle and IBM.</p></article>
+<article><div class="pic" aria-hidden="true"><svg viewBox="0 0 240 104"><g fill="none" stroke="#000" stroke-width="5"><path d="M18 34h84v22c0 22-16 34-40 34S18 78 18 56zM138 34h84v22c0 22-20 34-44 34s-40-12-40-34zM102 44c8-8 28-8 36 0M18 38L4 32M222 38l14-6"/></g><rect x="100" y="14" width="40" height="28" rx="5"/><circle cx="120" cy="28" r="8" fill="#efefef"/><circle cx="120" cy="28" r="3.5"/></svg></div><h3>I'm building smart glasses</h3><p>It's a camera that clips on to the glasses you already wear. I'm also working on a camera that can tell when someone falls, and I made a piano you play with hand gestures.</p></article>
+</div></div></section>
 
 <style>
 #contact h2{font-size:clamp(44px,9vw,120px);max-width:none}.ct{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:34px;font-size:clamp(18px,2vw,22px);padding-bottom:40px}.ct a{padding:8px 0}
@@ -234,10 +243,11 @@ const Q=[
 ['Client experience?',/client|customer|meeting|stakeholder/,"At SAV Associates he ran client meetings and presented findings to client managers. At CIBC he manages clients who have filed insolvency and works with internal and external teams."],
 ['How does the live project work?',/live|model|slider|active manag|check in/,"Each row is one person's day. When someone gets stuck, they stay stuck until the manager checks in. Check in more often and you lose less time. The numbers are made up, and the idea comes from Carpedia's paper on Active Management."],
 ['What tools does he use?',/skill|tool|excel|sql|powerpoint|word|macro|data|report|present/,"Excel workbooks and macros, SQL, PowerPoint and Word macros. One of his macros fixed every screenshot in a report with one click."],
-['What are his gaps?',/gap|weak|lack|never|improve/,"He hasn't worked as a consultant at a firm like this yet, and his degree is in engineering, not business. He does have hands on operations work, a system change he led himself, and an internship with clients."],
+['What are his gaps?',/gap|weak|lack|never|improve/,"His degree is in engineering, not business, and his consulting experience so far is an internship. He also has hands on operations work and a system change he led himself."],
 ['Certifications?',/certif|oracle|ibm|google/,"Three Oracle certifications, one from IBM on building AI agents, and Diamond League on Google Cloud Skills Boost. The links are in the education section."],
 ['Education?',/educat|degree|school|stud|college|universit/,"A Graduate Certificate in AI and Data Science from Loyalist College, and a Bachelor of Engineering in Computer Engineering from Gujarat Technological University."],
-['What has he built?',/github|project|built|build|hobb|\bfun\b/,"On GitHub he has a bottling line study, a tool that checks if a plant can hit a delivery date, and a line balancing game. Outside work he's made a piano you play with hand gestures."],
+['What does he do after work?',/outside|after (work|hours)|hobb|\bfun\b|free time|french|glasses|passion/,"He's learning French, he's passionate about AI, and he's building a camera that clips on to normal glasses."],
+['What has he built?',/github|project|built|build/,"On GitHub he has a bottling line study, a tool that checks if a plant can hit a delivery date, and a line balancing game."],
 ['How do I reach him?',/contact|reach|email|phone|linkedin|\bcall\b|interview/,"Email chinmayy.parmar@gmail.com or message him on LinkedIn. Both are at the bottom of this page."],
 ['What does he do now?',/\bnow\b|current|cibc|insolv|bank|\bjob\b|experience|fraud|sav\b|work/,"He's an Insolvency Operations Analyst at CIBC. Before that he investigated over 10,000 fraud and dispute cases there, and did an IT consulting internship at SAV Associates."],
 ['',/\b(hi|hello|hey)\b/,"Hi! Ask me about his experience, the training he's done or what he's built."]];
