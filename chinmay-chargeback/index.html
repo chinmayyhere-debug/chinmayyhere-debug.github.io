@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chinmay Parmar, fraud and recovery</title>
+<meta name="description" content="Chinmay Parmar. Fraud, disputes and recovery in banking, and a small chargeback desk you can play.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a1a33;--ink2:#1d2f52;--paper:#f2f5fa;--paper2:#e2e9f4;--line:#c8d3e6;--red:#e2473a;--green:#1c8a63;--gold:#7cc4ff;--mute:#5a6782;--warn:#e3a21a;--bad:#e2473a;--serif:'Sora',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--red);width:0;z-index:60}
+nav{position:sticky;top:0;z-index:50;background:rgba(242,245,250,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+nav b{font-family:var(--serif);font-size:20px;font-weight:600}
+nav b i{color:var(--red);font-style:normal}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:500}
+nav ul a{text-decoration:none;color:var(--ink2)}
+nav ul a:hover{color:var(--red)}
+@media(max-width:820px){nav ul li:not(:last-child){display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+/* hero */
+header{padding:84px 0 56px;position:relative;z-index:2}
+.stamp{position:absolute;right:60px;top:290px;width:150px;height:150px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--red);font-family:var(--mono);font-size:11px;letter-spacing:.14em;transform:rotate(-12deg);opacity:.85}
+.stamp::before{content:"";position:absolute;inset:7px;border:1px dashed var(--red);border-radius:50%}
+@media(max-width:1000px){.stamp{display:none}}.fx .w{display:inline-block;white-space:nowrap}
+h1.name{font-family:var(--serif);font-weight:800;font-size:clamp(54px,11vw,150px);line-height:.88;letter-spacing:-.035em;margin:18px 0 26px;user-select:none}
+.fx span{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s;will-change:transform}
+.fx span.sp{width:.25em}
+.lede{font-size:clamp(19px,2.3vw,24px);max-width:720px;color:var(--ink2)}
+.lede em{font-family:var(--serif);font-style:italic;color:var(--red)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.stats div{padding:22px 18px 20px 0}
+.stats div+div{padding-left:22px;border-left:1px solid var(--line)}
+.stats strong{display:block;font-family:var(--serif);font-size:clamp(34px,5vw,52px);font-weight:600;line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:620px){.stats{grid-template-columns:1fr}.stats div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+/* ticker */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--mono);font-size:13px;letter-spacing:.08em;position:relative;z-index:2}
+.ticker .t{display:inline-block;animation:tk 38s linear infinite}
+.ticker em{font-style:normal;color:var(--gold);margin:0 18px}
+.ticker .up{color:#7fd1a8}.ticker .dn{color:#ff8a72}
+@keyframes tk{to{transform:translateX(-50%)}}
+section{padding:96px 0;position:relative;z-index:2}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(36px,5.2vw,62px);line-height:1;letter-spacing:-.02em;margin:12px 0 18px}
+.sub{max-width:700px;color:var(--ink2);font-size:18px}
+.small{font-size:13px;color:var(--mute)}
+/* deal */
+#deal{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.brief{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:34px}
+@media(max-width:860px){.brief{grid-template-columns:1fr}}
+.memo{background:#fffdf8;border:1px solid var(--line);padding:26px 28px;box-shadow:0 18px 40px -28px rgba(16,26,43,.5);position:relative}
+.memo h3{font-family:var(--serif);font-size:24px;margin-bottom:8px}
+.memo dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px;margin-top:14px}
+.memo dt{font-family:var(--mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.clock{background:var(--ink);color:var(--paper);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.clock .big{font-family:var(--serif);font-size:58px;line-height:1}
+.dots{display:flex;gap:10px;margin:14px 0}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);transition:background .3s}
+.dots i.used{background:var(--gold)}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:34px}
+.file{all:unset;cursor:pointer;background:#fffdf8;border:1px solid var(--line);padding:20px 20px 18px;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s;min-height:140px;display:flex;flex-direction:column;gap:8px}
+.file::before{content:"";position:absolute;top:-1px;left:16px;width:70px;height:10px;background:var(--paper2);border:1px solid var(--line);border-bottom:0;transform:translateY(-100%);border-radius:4px 4px 0 0}
+.file:hover:not([disabled]){transform:translateY(-4px);box-shadow:0 16px 30px -20px rgba(16,26,43,.6);border-color:var(--ink)}
+.file:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.file .n{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.1em}
+.file h4{font-family:var(--serif);font-size:20px;font-weight:600}
+.file p{font-size:14px;color:var(--mute)}
+.file[disabled]{opacity:.45;cursor:not-allowed}
+.file.open{border-color:var(--ink);background:#fff}
+.file .res{display:none;font-size:14px;color:var(--ink);border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.file.open .res{display:block}
+.file.open p.h{display:none}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:3px 8px;border-radius:999px;margin-bottom:6px;text-transform:uppercase}
+.pill.r{background:#f8d8cf;color:#9b2a14}.pill.g{background:#d6eadf;color:#1e5a40}.pill.y{background:#f2e5c2;color:#7a5a0e}
+.verdict{margin-top:30px;background:var(--ink);color:var(--paper);padding:30px;display:none}
+.verdict.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+.verdict h3{font-family:var(--serif);font-size:32px;margin:8px 0 10px}
+.verdict ul{margin:12px 0 0 18px}
+.verdict .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.verdict .btn{background:var(--paper);color:var(--ink)}
+.verdict .btn:hover{background:var(--red);color:#fff}.verdict .btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--paper)}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+/* bridge */
+.bridge{margin-top:44px;display:grid;grid-template-columns:1fr 1.25fr;gap:34px;align-items:start}
+@media(max-width:860px){.bridge{grid-template-columns:1fr}}
+.levers label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.levers input{accent-color:var(--red);width:20px;height:20px;margin-top:3px;flex:none}
+.levers b{display:block;font-weight:600}
+.levers span{font-size:14px;color:var(--mute)}
+.chart{background:#fffdf8;border:1px solid var(--line);padding:24px 24px 18px}
+.chart svg{width:100%;height:auto;display:block}
+.chart .tot{font-family:var(--serif);font-size:44px;line-height:1}
+.chart .tot small{font-family:var(--sans);font-size:14px;color:var(--mute);margin-left:8px}
+.chart rect{transition:all .6s cubic-bezier(.2,.8,.2,1)}
+/* experience */
+.role{display:grid;grid-template-columns:280px 1fr;gap:30px;padding:38px 0;border-top:1px solid var(--line)}
+.role:last-of-type{border-bottom:1px solid var(--line)}
+@media(max-width:780px){.role{grid-template-columns:1fr;gap:10px}}
+.role h3{font-family:var(--serif);font-size:30px;line-height:1.05;font-weight:600}
+.role .where{font-size:14px;color:var(--mute);margin-top:8px}
+.role ul{list-style:none;display:grid;gap:10px}
+.role li{padding-left:24px;position:relative}
+.role li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:2px;background:var(--red)}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px}
+.ctrl div{background:var(--paper);padding:22px}
+.ctrl b{display:block;font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:4px}
+.ctrl span{font-size:15px;color:var(--ink2)}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:30px}
+@media(max-width:780px){.ed{grid-template-columns:1fr}}
+.ed h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.ed .it{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.ed .it b{display:block}
+.ed .it span{font-size:14px;color:var(--mute)}
+.ed a.v{font-size:14px;font-weight:600;color:var(--red);text-decoration:none;white-space:nowrap}
+/* contact */
+#contact{background:var(--ink);color:var(--paper);padding:110px 0 60px}
+#contact h2{font-size:clamp(72px,15vw,190px);font-weight:800;line-height:.9;letter-spacing:-.04em;margin:0 0 30px;user-select:none}
+#contact .links{display:flex;gap:26px;flex-wrap:wrap;font-size:18px}
+#contact .links a{text-decoration:none;border-bottom:1px solid rgba(243,238,228,.4);padding-bottom:3px}
+#contact .links a:hover{color:var(--gold);border-color:var(--gold)}
+#contact .small{color:#9aa3b5;margin-top:60px}
+/* reveal + cursor */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+#cur{position:fixed;width:34px;height:34px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:80;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;left:-100px;top:-100px}
+#cur.big{width:64px;height:64px;background:rgba(226,71,58,.12)}
+@media(hover:none){#cur{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.ticker .t{transform:none}#cur{display:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div><div id="cur" aria-hidden="true"></div>
+<nav><div class="wrap"><b>Chinmay<i>.</i></b><ul><li><a href="#deal">Chargeback desk</a></li><li><a href="#experience">Experience</a></li><li><a href="#controls">Controls</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Say hi</a></li></ul></div></nav>
+
+<header><div class="wrap">
+<div class="stamp">CASE<br>CLOSED<br>MONEY<br>BACK</div>
+<div class="tag">Toronto, Ontario</div>
+<h1 class="name fx" id="nm">Chinmay Parmar</h1>
+<p class="lede">I've worked more than 10,000 card fraud and dispute cases at CIBC, and now I help recover money on insolvency files. I like following the <em>evidence</em>, making the call and getting the money back. That's why this role at BMO feels like a natural next step.</p>
+<div class="cta"><a class="btn" href="#deal">Open the chargeback desk &rarr;</a><a class="btn ghost" href="#experience">See my experience</a></div>
+<div class="stats">
+<div><strong data-n="10000" data-s="+">10,000+</strong><span>fraud and dispute cases investigated</span></div>
+<div><strong>10 to 12</strong><span>teammates trained on a new platform</span></div>
+<div><strong data-n="2" data-p="~" data-s=" weeks">~2 weeks</strong><span>to move my team to that platform</span></div>
+</div>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div class="t"><span>CASE 4471 <b class="up">RECOVERED $1,284</b></span><em>✳</em><span>SAME DEVICE <b class="dn">3 CARDS</b></span><em>✳</em><span>DEADLINE <b class="dn">6 DAYS LEFT</b></span><em>✳</em><span>ALL CASES MADE UP</span><em>✳</em><span>CASE 4471 <b class="up">RECOVERED $1,284</b></span><em>✳</em><span>SAME DEVICE <b class="dn">3 CARDS</b></span><em>✳</em><span>DEADLINE <b class="dn">6 DAYS LEFT</b></span><em>✳</em><span>ALL CASES MADE UP</span><em>✳</em></div></div>
+
+<style>
+.q{display:grid;gap:14px;margin-top:30px}
+.case{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:8px 20px}
+@media(max-width:760px){.case{grid-template-columns:1fr}}
+.case h4{font-family:var(--serif);font-size:20px;font-weight:600}
+.case .meta{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em}
+.case .amt{font-family:var(--serif);font-size:30px;font-weight:700;text-align:right}
+@media(max-width:760px){.case .amt{text-align:left}}
+.case .ev{grid-column:1/-1;font-size:15px;color:var(--ink2)}
+.case .ev li{margin-left:18px}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.acts button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .2s,color .2s}
+.acts button:hover{background:var(--ink);color:#fff}
+.acts button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.acts button[disabled]{opacity:.35;cursor:default;background:none;color:inherit}
+.acts button.pick{background:var(--ink);color:#fff;opacity:1}
+.res{grid-column:1/-1;display:none;border-radius:10px;padding:12px 14px;font-size:15px}
+.res.on{display:block;animation:rise .5s}
+.res.ok{background:#d9f0e6;color:#0f5a3e}.res.no{background:#fbe0dc;color:#8a2216}
+.due{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:99px;background:var(--paper2);color:var(--ink2);margin-left:8px}
+.due.hot{background:#fbe0dc;color:#8a2216}
+.ring{grid-column:1/-1;display:none}
+.ring.on{display:block}
+.ring svg{width:100%;max-width:560px;height:auto}
+.sum{display:none;margin-top:26px;background:var(--ink);color:var(--paper);border-radius:14px;padding:26px}
+.sum.on{display:block;animation:rise .6s}
+.sum h3{font-family:var(--serif);font-size:30px;margin:6px 0 4px}
+.fun{display:grid;gap:8px;margin-top:18px}
+.fun div{display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.fun i{display:block;height:14px;border-radius:99px;background:var(--gold);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.fun b{text-align:right;font-family:var(--mono);font-weight:500}
+</style>
+<section id="deal"><div class="wrap">
+<div class="tag rv">Live project</div>
+<h2 class="rv">The chargeback desk</h2>
+<p class="sub rv">Five made up disputes just landed in the queue. Read the evidence, make the call, and try to get the money back before the deadlines run out. One of them isn't what it looks like.</p>
+<div class="q" id="q"></div>
+<div class="sum" id="sum" aria-live="polite"></div>
+<p class="small" style="margin-top:16px">Every case, merchant and number here is made up. Real calls follow the card network's rules and the bank's own procedures.</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<div class="tag rv">Experience</div><h2 class="rv">Where I've worked</h2>
+<div class="role rv"><div><h3>Insolvency Operations Analyst</h3><div class="where">CIBC, Toronto<br>July 2025 to now</div></div><ul>
+<li>Manage clients who have filed insolvency, across their cards, loans, mortgages and accounts</li>
+<li>Led my team's move to a new platform in about two weeks</li>
+<li>Tested it with mock data and showed everyone where it saves time</li>
+<li>Wrote a step by step guide with test examples for the team to follow</li>
+<li>Trained 10 to 12 teammates on example cases until they were comfortable</li>
+<li>Work with trustees and clients to fix records that don't match</li>
+<li>Use SQL and Excel to turn messy data into clear reports, and present them in PowerPoint</li></ul></div>
+<div class="role rv"><div><h3>Fraud and Dispute Operations Analyst</h3><div class="where">CIBC, Toronto<br>October 2024 to June 2025</div></div><ul>
+<li>Investigated more than 10,000 card fraud and dispute cases</li>
+<li>Looked for patterns in transactions across several systems</li>
+<li>Traced problems back to where they started</li>
+<li>Made the call on unclear cases, and kept it consistent</li>
+<li>Wrote clear notes so the next person could follow my thinking</li>
+<li>Worked with other teams to close cases on tight deadlines</li></ul></div>
+<div class="role rv"><div><h3>IT Consultant (Internship)</h3><div class="where">SAV Associates, Toronto<br>February to September 2024</div></div><ul>
+<li>Ran client meetings and reviewed how their IT was set up</li>
+<li>Checked their controls, put new ones in place and changed ones that needed work</li>
+<li>Wrote reports and policies, and presented what I found to client managers</li>
+<li>Built a Word macro that tidies every screenshot in a report in one click</li></ul></div>
+</div></section>
+
+<section id="controls" style="padding-top:0"><div class="wrap">
+<div class="tag rv">SAV Associates</div><h2 class="rv">Controls I worked with</h2>
+<p class="sub rv">Fraud often gets in through weak controls. Knowing them helps me spot where money leaks out.</p>
+<div class="ctrl rv">
+<div><b>Access</b><span>User IDs, passwords, multi factor authentication and access reviews</span></div>
+<div><b>Joiners and leavers</b><span>Adding and removing staff access</span></div>
+<div><b>Admin accounts</b><span>Limiting and watching who has them</span></div>
+<div><b>Segregation of duties</b><span>No one runs a risky process alone</span></div>
+<div><b>Change management</b><span>Approved and tested before going live</span></div>
+<div><b>Daily running</b><span>Backups, recovery tests, patching, logging and firewall reviews</span></div>
+</div></div></section>
+
+<section id="education" style="padding-top:0"><div class="wrap">
+<div class="tag rv">Education</div><h2 class="rv">What I studied</h2>
+<div class="ed rv"><div><h3>Education</h3>
+<div class="it"><div><b>AI and Data Science</b><span>Ontario College Graduate Certificate, Loyalist College, 2023 to 2024</span></div></div>
+<div class="it"><div><b>Computer Engineering</b><span>Bachelor of Engineering, Gujarat Technological University, 2018 to 2022</span></div></div>
+<div class="it"><div><b>French</b><span>Taking classes after work</span></div></div></div>
+<div><h3>Certifications</h3>
+<div class="it"><div><b>OCI 2025 Generative AI Professional</b><span>Oracle</span></div><a class="v" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=A84F886022AEF60CE97537E8512ED09E5FCCC934D920688434671597C1043241" target="_blank" rel="noopener">View</a></div>
+<div class="it"><div><b>OCI 2025 Data Science Professional</b><span>Oracle</span></div><a class="v" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=B0A8BCA12ED0216A5BC0D1DC536C17BB16BBDB4F5042D15846E7DD30FBFF5EA1" target="_blank" rel="noopener">View</a></div>
+<div class="it"><div><b>AI Database@AWS Architect Professional</b><span>Oracle</span></div><a class="v" href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=C83ED1785215B0623587E0444589084D8523FD7D251ECF18BA44A19D58F71374" target="_blank" rel="noopener">View</a></div>
+<div class="it"><div><b>Fundamentals of Building AI Agents</b><span>IBM</span></div><a class="v" href="https://coursera.org/share/eb5eae29109ffc56c91c5a63443f943a" target="_blank" rel="noopener">View</a></div>
+<div class="it"><div><b>Google Cloud Skills Boost, Diamond League</b><span>Google</span></div><a class="v" href="https://www.skills.google/public_profiles/d9a2387e-ea0e-4309-96e0-f2c8b84246f9" target="_blank" rel="noopener">View</a></div>
+</div></div></div></section>
+
+<section id="contact"><div class="wrap">
+<div class="tag" style="color:var(--gold)">Contact</div>
+<h2 class="fx" id="hi">Say hi</h2>
+<p style="font-size:20px;max-width:620px;margin-bottom:30px;color:#d7dbe4">Thanks for reading. I'd love to chat about fraud and recovery at BMO, even for 15 minutes.</p>
+<div class="links"><a href="mailto:chinmayy.parmar@gmail.com">chinmayy.parmar@gmail.com</a><a href="https://www.linkedin.com/in/chinmayyhere/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/chinmayyhere-debug" target="_blank" rel="noopener">GitHub</a><span>Toronto, Ontario</span></div>
+<p class="small">Every case, merchant, name and number on this page is made up.</p>
+</div></section>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A=['File chargeback','Ask client for more','Decline and explain','Escalate as linked fraud'];
+const C=[
+{id:'4471',m:'Northgate Electronics, online',amt:1284,due:22,ev:['Client says the card never left their wallet','Shipped to an address we have never seen','Order placed from a device in another province'],ok:0,why:['Right call. Card not present fraud with a new address and a strange device. File it, block the card and send a new one.','You had enough to file. Waiting costs time against the deadline.','This looks like real fraud, so declining would leave the client out $1,284.','It is fraud, but only one card. File the chargeback and block the card.']},
+{id:'4472',m:'Lakeview Coffee Co.',amt:62.40,due:30,ev:['Two identical charges, same minute','Client only bought one order'],ok:0,why:['Right call. A clear duplicate. Quick and easy to win.','No need. The statement already proves it.','The duplicate is right there on the statement. This one should be refunded.','Nothing suspicious here, just a double charge.']},
+{id:'4473',m:'Sunbridge Travel',amt:890,due:18,ev:['Client says the trip never happened','Merchant shows the client checked in with photo ID','Client logged into the booking twice after the trip date'],ok:2,why:['Filing would likely lose. The merchant has strong proof the trip happened.','Fair instinct, but the evidence already answers it.','Right call. This looks like friendly fraud. Decline kindly, explain the merchant\'s proof, and note the file.','There is no ring here, just one client and one trip.']},
+{id:'4474, 4475, 4476',m:'QuickPay Gift Cards',amt:1290,due:20,ev:['Three different clients, three different cards','All three charges in the same hour','Same device ID on all three'],ok:3,ring:true,why:['Filing three separate chargebacks misses the bigger picture.','The clients don\'t know each other, so they can\'t help much.','These clients are victims. Declining would hurt three people.','Right call. One device, three cards. That\'s a pattern, not bad luck. Escalate so the team can block the device and share it with other banks.']},
+{id:'4477',m:'Harbourline Furniture',amt:2150,due:6,ev:['Client paid a deposit, sofa never came','The merchant closed down last month','Only 6 days left to file'],ok:0,why:['Right call, and fast. The merchant has closed, so the chargeback is the only real way to get this back. My insolvency work taught me how quickly that door shuts.','Waiting could miss the deadline. You have enough to file now.','The client did nothing wrong. Declining leaves them out $2,150.','It\'s a merchant failure, not a fraud ring.']}];
+const fm=v=>'$'+v.toLocaleString('en-CA',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const q=document.getElementById('q'),S=document.getElementById('sum');let done={};
+C.forEach((c,i)=>{const d=document.createElement('div');d.className='case rv';
+d.innerHTML=`<div><div class="meta">CASE ${c.id}<span class="due ${c.due<=7?'hot':''}">${c.due} days left</span></div><h4>${c.m}</h4></div><div class="amt">${fm(c.amt)}</div><ul class="ev">${c.ev.map(e=>`<li>${e}</li>`).join('')}</ul><div class="acts">${A.map((a,j)=>`<button type="button" data-j="${j}">${a}</button>`).join('')}</div>${c.ring?`<div class="ring" id="ring"><svg viewBox="0 0 560 150" role="img" aria-label="Three cards linked to one device and one merchant"><g font-family="Inter" font-size="12" fill="#0a1a33">${[0,1,2].map(k=>`<rect x="10" y="${12+k*46}" width="120" height="32" rx="8" fill="#e2e9f4"/><text x="70" y="${33+k*46}" text-anchor="middle">Card ending ${['2041','7763','5518'][k]}</text><line x1="130" y1="${28+k*46}" x2="250" y2="75" stroke="#e2473a" stroke-width="2"/>`).join('')}<rect x="250" y="55" width="130" height="40" rx="10" fill="#e2473a"/><text x="315" y="80" text-anchor="middle" fill="#fff" font-weight="600">Device A9F3</text><line x1="380" y1="75" x2="430" y2="75" stroke="#0a1a33" stroke-width="2"/><rect x="430" y="55" width="120" height="40" rx="10" fill="#0a1a33"/><text x="490" y="80" text-anchor="middle" fill="#fff">QuickPay</text></g></svg></div>`:''}<div class="res"></div>`;
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;done[i]=j;d.querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.toggle('pick',x===b)});const r=d.querySelector('.res');r.className='res on '+(j===c.ok?'ok':'no');r.textContent=c.why[j];if(c.ring&&j===c.ok)d.querySelector('.ring').classList.add('on');if(Object.keys(done).length===C.length)sum()});
+q.appendChild(d)});
+function sum(){const right=C.filter((c,i)=>done[i]===c.ok).length;const total=C.reduce((a,c)=>a+c.amt,0);
+const filed=C.filter((c,i)=>done[i]===0),won=C.filter((c,i)=>done[i]===0&&c.ok===0),saved=C.filter((c,i)=>done[i]===c.ok).reduce((a,c)=>a+c.amt,0);
+const h=right===5?'Every call was right.':right>=3?`${right} of 5 right. Solid work.`:`${right} of 5 right. Worth another try.`;
+const rows=[['Disputes in',5,5],['Chargebacks filed',filed.length,5],['Won',won.length,5]];
+S.innerHTML=`<div class="tag" style="color:var(--gold)">End of shift</div><h3>${h}</h3><p>You made the right call on ${fm(saved)} of the ${fm(total)} in the queue.</p><div class="fun">${rows.map(r=>`<div><span>${r[0]}</span><span style="background:rgba(255,255,255,.1);border-radius:99px"><i style="width:0" data-w="${r[1]/r[2]*100}"></i></span><b>${r[1]}</b></div>`).join('')}</div><button class="btn" id="again" style="margin-top:20px;background:var(--paper);color:var(--ink)">Try again</button>`;
+S.classList.add('on');requestAnimationFrame(()=>S.querySelectorAll('i').forEach(x=>x.style.width=x.dataset.w+'%'));
+document.getElementById('again').onclick=()=>{done={};S.classList.remove('on');q.querySelectorAll('.case').forEach(d=>{d.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('pick')});d.querySelector('.res').className='res';const r=d.querySelector('.ring');if(r)r.classList.remove('on')});q.scrollIntoView({behavior:'smooth'})}}
+
+// letters
+document.querySelectorAll('.fx').forEach(el=>{const t=el.textContent;el.textContent='';el.setAttribute('aria-label',t);t.split(' ').forEach((wd,j)=>{if(j){const sp=document.createElement('span');sp.className='sp';sp.setAttribute('aria-hidden','true');el.appendChild(sp)}const w=document.createElement('i');w.className='w';w.style.fontStyle='normal';w.setAttribute('aria-hidden','true');[...wd].forEach(c=>{const s=document.createElement('span');s.textContent=c;w.appendChild(s)});el.appendChild(w)})});
+const cur=document.getElementById('cur');
+if(!RM){
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+document.querySelectorAll('.fx span').forEach(s=>{const r=s.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),R=170;
+if(d<R){const f=(1-d/R);s.style.transform=`translate(${dx*f*.18}px,${dy*f*.25-18*f}px) rotate(${dx*f*.06}deg)`;s.style.color='var(--red)'}else{s.style.transform='';s.style.color=''}})},{passive:true});
+document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.target.closest('a,button,label,.fx'))});
+document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,p=el.dataset.p||'',sf=el.dataset.s||'';const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v.toLocaleString('en-CA')+sf;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)});o.observe(el)});
+}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+const bar=document.getElementById('bar');addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+})();
+</script>
+</body>
+</html>
